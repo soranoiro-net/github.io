@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>soranoiro.net</title>
-<meta name="description" content="畑と田んぼ、産直、GAPの現場で使える道具を公開しています。">
+<meta name="description" content="畑と田んぼ、産直とGAPの現場で使える道具を公開しています。">
 <meta name="theme-color" content="#1f5fa8">
 <link rel="canonical" href="https://soranoiro.net/">
 <style>
@@ -59,8 +59,14 @@
     border-left: 4px solid var(--accent);
     line-height: 1.5;
   }
+
+  /* カード：左にイラスト、右に説明 */
   .card {
-    display: block;
+    position: relative;
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 18px;
+    align-items: start;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -70,14 +76,38 @@
     text-decoration: none;
     transition: border-color .15s, box-shadow .15s;
   }
-  a.card:hover, a.card:focus-visible {
+  a.card:hover, a.card:focus-visible,
+  .card.has-links:hover, .card.has-links:focus-within {
     border-color: var(--accent);
     box-shadow: 0 2px 10px rgba(31, 95, 168, 0.12);
     outline: none;
   }
+  .card .ill { width: 84px; height: 84px; display: block; }
+  .card .body { min-width: 0; }
   .card h3 { margin: 0 0 4px; font-size: 1.08rem; color: var(--accent); }
   .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
   .card .url { display: inline-block; margin-top: 8px; font-size: 0.88rem; color: var(--accent); }
+
+  /* カード内に別リンクがあるカード：タイトルのリンクをカード全体に広げる */
+  .card.has-links h3 a { color: inherit; text-decoration: none; }
+  .card.has-links h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+  .card.has-links h3 a:focus-visible { outline: none; }
+  .sublinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .sublinks a {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 2px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--card);
+  }
+  .sublinks a:hover, .sublinks a:focus-visible { background: var(--accent-soft); outline: none; }
+
   ul.plain { margin: 0; padding-left: 1.2em; }
   ul.plain li { margin-bottom: 4px; }
   dl.profile { margin: 0; display: grid; grid-template-columns: 6.5em 1fr; gap: 6px 12px; }
@@ -97,6 +127,7 @@
     color: var(--muted);
   }
   .note p { margin: 0; }
+  .note p + p { margin-top: 6px; }
   a { color: var(--accent); }
   footer {
     border-top: 1px solid var(--line);
@@ -107,6 +138,8 @@
   footer p { margin: 0; }
   @media (max-width: 480px) {
     h1 { font-size: 1.45rem; }
+    .card { grid-template-columns: 64px 1fr; gap: 14px; padding: 16px; }
+    .card .ill { width: 64px; height: 64px; }
     dl.profile { grid-template-columns: 1fr; gap: 0; }
     dl.profile dd { margin-bottom: 8px; }
   }
@@ -126,34 +159,69 @@
 
   <section>
     <h2>公開中の道具</h2>
-    <a class="card" href="https://weather.soranoiro.net/">
-      <h3>農業気象ダッシュボード</h3>
-      <p>気象庁の観測データをもとに、地点ごとの気温・日照時間・降水量の推移や、積算温度などの指標を年ごとに比べられます。</p>
-      <span class="url">weather.soranoiro.net</span>
-    </a>
-    <a class="card" href="https://gap.soranoiro.net/">
-      <h3>産直・GAPの道具箱</h3>
-      <p>生協産直マネジメントシステムの点検表を、スマホやパソコンで入力できる「Excel点検表 入力ツール」（試作版）などを公開しています。</p>
-      <span class="url">gap.soranoiro.net</span>
-    </a>
-    <a class="card" href="https://tools.soranoiro.net/pdf-editor.html">
-      <h3>PDF編集</h3>
-      <p>専用ソフトを入れていないデバイスで作業するために作成しました。
-        複数ファイル（JPG・PNGの画像も）の結合・並べ替え・回転、文字修正（白塗り＋上書き）・書き込みなど。</p>
-     </a>
-    <a class="card" href="https://tools.soranoiro.net/">
-      <h3>歳華往還 ＜和暦⇄西暦コンバータ＞</h3>
-      <p>和暦から西暦、西暦から和暦に変換します。お役所に出す書類作成のために作成しました。<br>
-        【年単位・簡易版】令和から大化まで1380年を網羅。太陰太陽暦のずれ、改元年の併記あり。<br>
-        【年月日・厳密換算版】明治6年以降の月日で、西暦・和暦が完全に一致します。</p>
-    </a>
- </section>
 
- <section>
+    <div class="card has-links">
+      <!-- 栽培ノート：かんたんな使い方ページの畑のイラストを流用 -->
+      <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#e2f0eb"/><circle cx="90" cy="30" r="12" fill="#f3b94d"/><rect x="18" y="82" width="84" height="20" rx="6" fill="#9a7350"/><path d="M45 82V58" stroke="#3f8f5a" stroke-width="5" stroke-linecap="round"/><path d="M45 62c0-12-9-17-18-17 0 12 8 17 18 17z" fill="#8cc7a1" stroke="#3f8f5a" stroke-width="3"/><path d="M45 68c0-10 8-15 17-15 0 10-8 15-17 15z" fill="#8cc7a1" stroke="#3f8f5a" stroke-width="3"/><path d="M78 82V52" stroke="#3f8f5a" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="58" r="7" fill="#d6302a"/><circle cx="85" cy="66" r="7" fill="#d6302a"/><circle cx="76" cy="72" r="6" fill="#d6302a"/></svg>
+      <div class="body">
+        <h3><a href="https://note.soranoiro.net/">栽培ノート</a></h3>
+        <p>家庭菜園のシンプルな栽培メモとしても、プロ農家のGAPの取り組みでも使える青果・米の生産工程記録アプリです。</p>
+        <div class="sublinks">
+          <a href="https://note.soranoiro.net/kantan.html">かんたんな使い方</a>
+          <a href="https://note.soranoiro.net/tsukaikata.html">使い方（GAP対応）</a>
+        </div>
+        <span class="url">note.soranoiro.net</span>
+      </div>
+    </div>
+
+    <a class="card" href="https://weather.soranoiro.net/">
+      <!-- 農業気象ダッシュボード：太陽と、年ごとに比べる推移グラフ -->
+      <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#e6eff9"/><circle cx="88" cy="30" r="11" fill="#f3b94d"/><g stroke="#f3b94d" stroke-width="3" stroke-linecap="round"><path d="M88 12v-3M88 51v-3M70 30h-3M109 30h-3M75 17l-2-2M103 45l-2-2M101 17l2-2M73 45l2-2"/></g><rect x="20" y="44" width="72" height="54" rx="8" fill="#fffdf6" stroke="#1f5fa8" stroke-width="4"/><path d="M30 86h52M30 74h52M30 62h52" stroke="#d9e2ec" stroke-width="2"/><path d="M30 84l12-10 10 4 12-14 18-8" fill="none" stroke="#1f5fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 80l12-4 10 2 12-8 18-2" fill="none" stroke="#4f9d69" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6"/></svg>
+      <div class="body">
+        <h3>農業気象ダッシュボード</h3>
+        <p>気象庁の観測データをもとに、地点ごとの気温・日照時間・降水量の推移や、積算温度などの指標を年ごとに比べられます。</p>
+        <span class="url">weather.soranoiro.net</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://gap.soranoiro.net/">
+      <!-- 産直・GAPの道具箱：道具箱ページのイラスト（点検表・芽・道具箱）を縮小して流用 -->
+      <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#e6eff9"/><circle cx="94" cy="28" r="9" fill="#f3b94d"/><g transform="rotate(-8 46 54)"><rect x="24" y="22" width="44" height="58" rx="5" fill="#fffdf6" stroke="#1f5fa8" stroke-width="3"/><rect x="38" y="17" width="16" height="8" rx="3" fill="#1f5fa8"/><g fill="none" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 37l3 3 5-6M30 50l3 3 5-6"/></g><path d="M31 61l6 6M37 61l-6 6" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/><g stroke="#d9e2ec" stroke-width="3" stroke-linecap="round"><path d="M44 37h17M44 50h17M44 64h12"/></g></g><path d="M78 76c0-12 1-20 0-30" fill="none" stroke="#4f9d69" stroke-width="4" stroke-linecap="round"/><path d="M78 56c-11 1-17-5-18-14 10-1 17 4 18 14z" fill="#4f9d69"/><path d="M78 50c10 0 15-6 15-14-9 0-15 5-15 14z" fill="#8cc7a1" stroke="#4f9d69" stroke-width="2"/><path d="M50 78v-5a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v5" fill="none" stroke="#1f5fa8" stroke-width="4" stroke-linecap="round"/><rect x="20" y="76" width="80" height="30" rx="7" fill="#1f5fa8"/><rect x="20" y="86" width="80" height="4" fill="#000" opacity=".12"/><rect x="53" y="82" width="14" height="11" rx="3" fill="#f3b94d"/></svg>
+      <div class="body">
+        <h3>産直・GAPの道具箱</h3>
+        <p>生協産直マネジメントシステムの点検表を、スマホやパソコンで入力できる「Excel点検表 入力ツール」（試作版）などを公開しています。</p>
+        <span class="url">gap.soranoiro.net</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://tools.soranoiro.net/pdf-editor.html">
+      <!-- PDF編集：重なったページと、書き込みのペン -->
+      <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#f4efe6"/><rect x="22" y="28" width="46" height="60" rx="6" fill="#fffdf6" stroke="#5b6673" stroke-width="3" transform="rotate(-8 45 58)"/><rect x="42" y="22" width="48" height="64" rx="6" fill="#fffdf6" stroke="#1f5fa8" stroke-width="4"/><rect x="50" y="30" width="22" height="10" rx="3" fill="#c0392b"/><g stroke="#d9e2ec" stroke-width="3.5" stroke-linecap="round"><path d="M50 50h32M50 60h32M50 70h20"/></g><rect x="70" y="66" width="13" height="8" rx="2" fill="#ffffff" stroke="#d9e2ec" stroke-width="1.5"/><g transform="rotate(40 86 84)"><rect x="80" y="62" width="12" height="36" rx="3" fill="#f3b94d"/><path d="M80 98h12l-6 10z" fill="#f4e3c8"/><path d="M84.5 105.5h3l-1.5 2.5z" fill="#1f2933"/><rect x="80" y="62" width="12" height="7" rx="3" fill="#4f9d69"/></g></svg>
+      <div class="body">
+        <h3>PDF編集</h3>
+        <p>PDFファイルの結合・並べ替え・回転、文字の修正（白塗り＋上書き）、書き込みツールです。</p>
+        <span class="url">tools.soranoiro.net/pdf-editor.html</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://tools.soranoiro.net/">
+      <!-- 歳華往還：アプリのアイコン（朱色の「華」）に合わせた、和暦⇄西暦のカレンダー -->
+      <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#f8e7e4"/><rect x="22" y="28" width="76" height="66" rx="8" fill="#fffdf6" stroke="#b83a2e" stroke-width="4"/><path d="M22 36a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v10H22z" fill="#b83a2e"/><g stroke="#5b6673" stroke-width="4" stroke-linecap="round"><path d="M40 22v12M80 22v12"/></g><text x="38" y="80" text-anchor="middle" font-size="22" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif" font-weight="700" fill="#b83a2e">和</text><text x="82" y="80" text-anchor="middle" font-size="22" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif" font-weight="700" fill="#1f5fa8">西</text><g fill="none" stroke="#5b6673" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M52 64h16l-4-4M68 76H52l4 4"/></g></svg>
+      <div class="body">
+        <h3>歳華往還 ＜和暦⇄西暦コンバータ＞</h3>
+        <p>和暦から西暦、西暦から和暦に変換します。大化元年以降の年単位版と、明治6年以降の一日単位・厳密版を準備しました。</p>
+        <span class="url">tools.soranoiro.net</span>
+      </div>
+    </a>
+
+  </section>
+
+
+  <section>
     <div class="note">
-      <p>soranoiro.netのアプリは、インストール不要、使ったファイルや入力データはブラウザの中だけで処理され、外部へは送信されません。
-        菅野昌英個人の責任で作成・公開しています。不具合などがありましたらお知らせください。
-       <p>ご意見・不具合のご連絡：<a href="mailto:gap@soranoiro.net">gap@soranoiro.net</a></p>
+      <p>soranoiro.netのアプリは、インストール不要、使ったファイルや入力データはブラウザの中だけで処理され、外部へは送信されません。不具合、お気づきの点がありましたらお知らせください。</p>
+     <p>このサイトの運営者：<b>soranoiro.net</b>　菅野昌英</p>
+     <p>ご意見・不具合のご連絡：<a href="mailto:gap@soranoiro.net">gap@soranoiro.net</a></p>
     </div>
   </section>
 
@@ -166,3 +234,4 @@
 </footer>
 
 </body>
+</html>
